@@ -43,9 +43,9 @@
 @media screen and (max-width:760px){
 .topbar{display:none;padding:10px 16px}.topbar h1{font-size:18px;margin:0}.topbar .brand,.topbar p{display:none}.intro{display:none}body.mobile-tools-open .topbar{display:flex}body.mobile-tools-open .intro{display:block}
 .layout{padding:10px 14px 36px}.toolbar{position:static;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:0 0 10px;margin-bottom:14px}
-.mobile-nav-label{display:none}.mobile-nav{grid-column:1/-1;order:4;margin:0;min-height:42px;padding:8px;font-size:13px}.toolbar:not(.tools-open) .mobile-nav{display:none}
+.mobile-nav-label{display:none}.mobile-nav{grid-column:1/-1;order:2;margin:0;min-height:44px;padding:8px;font-size:14px}
 .mobile-tools-toggle{display:block;grid-column:2;order:2;min-height:42px;border:1px solid #c8d7e1;border-radius:8px;background:white;color:#35506a;padding:8px 12px;font-size:13px}
-.study-controls{grid-column:1/-1;order:1;margin:0}.search-row{grid-column:1/-1;order:5}.toolbar-bottom{grid-column:1/-1;order:6;margin:0;gap:8px}.chapter-print-controls{grid-column:1/-1;order:2;margin-top:0;padding-top:8px;gap:6px}.chapter-print-controls label,.chapter-print-controls small{display:none}.chapter-print-controls select{flex:1;min-width:0;width:100px;font-size:13px}.chapter-print-controls button{font-size:12px;padding:8px}.chapter-print-controls .mobile-tools-toggle{min-height:38px}
+.study-controls{grid-column:1/-1;order:1;margin:0}.search-row{grid-column:1/-1;order:5}.toolbar-bottom{grid-column:1/-1;order:3;margin:0;gap:8px}.chapter-print-controls{grid-column:1/-1;order:6;margin-top:0;padding-top:8px;gap:6px}.chapter-print-controls small{display:none}.chapter-print-controls select{flex:1;min-width:0;width:100px;font-size:13px}.chapter-print-controls button{font-size:12px;padding:8px}.actions{width:100%}.actions button{min-height:40px}.actions .mobile-tools-toggle{margin-left:auto;min-height:40px;font-size:12px}.study-views{gap:6px}.study-views button{padding:7px 5px;font-size:12px;min-height:42px}
 .toolbar:not(.tools-open) .mobile-extra{display:none}.result{font-size:12px}.chapter-heading{margin-bottom:10px}.chapter h2{font-size:20px}
 }
 @media print{.mobile-tools-toggle{display:none!important}}
@@ -100,8 +100,10 @@ toolbar.insertAdjacentHTML('afterbegin',`<div class="study-controls"><div class=
 const mobileToolsToggle=document.createElement('button');
 mobileToolsToggle.type='button';mobileToolsToggle.className='mobile-tools-toggle';
 mobileToolsToggle.textContent='학습 도구';mobileToolsToggle.setAttribute('aria-expanded','false');
-chapterPrintControls.append(mobileToolsToggle);
-toolbar.querySelectorAll('.study-help,.save-note,.search-row,.toolbar-bottom').forEach(el=>el.classList.add('mobile-extra'));
+toolbar.querySelector('.actions').append(mobileToolsToggle);
+// 자주 쓰는 증적 전체 펼침·접기는 접힌 도구 밖에서도 바로 사용한다.
+toolbar.querySelectorAll('.study-topics,.study-help,.save-note,.search-row,.result,.chapter-print-controls,#font,#print').forEach(el=>el.classList.add('mobile-extra'));
+document.getElementById('collapse').textContent='모두 접기';
 mobileToolsToggle.addEventListener('click',()=>{
  const expanded=toolbar.classList.toggle('tools-open');
  document.body.classList.toggle('mobile-tools-open',expanded);
