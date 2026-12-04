@@ -38,6 +38,17 @@
 .chapter-print-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .chapter-print-controls label{font-size:13px;color:#526780}.chapter-print-controls select{max-width:100%;min-height:38px;padding:7px 10px;border:1px solid #ccd8e2;border-radius:8px;background:white;color:#223c57;font:inherit;font-size:14px}.chapter-print-controls button{min-height:38px;padding:8px 14px;border:1px solid #28569a;border-radius:8px;background:#28569a;color:white;font:inherit;font-size:14px}.chapter-print-controls small{font-size:12px;color:#526780}
 @media print{body.printing-chapter .chapter.print-first{break-before:auto}body.printing-chapter .intro,body.printing-chapter .footer,body.printing-chapter #empty{display:none!important}[hidden]{display:none!important}}
+/* 모바일에서는 학습 도구를 접어 문항을 먼저 보여주고, PC와 인쇄 배치는 유지한다. */
+.mobile-tools-toggle{display:none}
+@media screen and (max-width:760px){
+.topbar{padding:10px 16px}.topbar h1{font-size:18px;margin:0}.topbar .brand,.topbar p,.intro{display:none}
+.layout{padding:10px 14px 36px}.toolbar{position:static;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:0 0 10px;margin-bottom:14px}
+.mobile-nav-label{display:none}.mobile-nav{grid-column:1;order:1;margin:0;min-height:42px;padding:8px;font-size:13px}
+.mobile-tools-toggle{display:block;grid-column:2;order:2;min-height:42px;border:1px solid #c8d7e1;border-radius:8px;background:white;color:#35506a;padding:8px 12px;font-size:13px}
+.study-controls{grid-column:1/-1;order:3;margin:0}.search-row{grid-column:1/-1;order:4}.toolbar-bottom{grid-column:1/-1;order:5;margin:0;gap:8px}.chapter-print-controls{grid-column:1/-1;order:6;margin-top:0}
+.toolbar:not(.tools-open) .mobile-extra{display:none}.result{font-size:12px}.chapter-heading{margin-bottom:10px}.chapter h2{font-size:20px}
+}
+@media print{.mobile-tools-toggle{display:none!important}}
 </style></head><body>
 <header class="topbar"><div><div class="brand">CSAP STUDY NOTES</div><h1>질문과 답변, 증적을 한눈에</h1><p>음원 14편과 함께 보는 면담 학습노트</p></div><span class="version">명세서 0.9 기준</span></header>
 <div class="layout"><aside class="sidebar" aria-label="챕터 목차"><p class="sidebar-title">CHAPTERS</p><nav class="toc"><a href="#chapter-1"><span class="nav-number">01</span><span>정보보호 정책 및 조직</span><small>10</small></a><a href="#chapter-2"><span class="nav-number">02</span><span>인적보안</span><small>11</small></a><a href="#chapter-3"><span class="nav-number">03</span><span>자산관리</span><small>7</small></a><a href="#chapter-4"><span class="nav-number">04</span><span>서비스 공급망 관리</span><small>5</small></a><a href="#chapter-5"><span class="nav-number">05</span><span>침해사고 관리</span><small>13</small></a><a href="#chapter-6"><span class="nav-number">06</span><span>서비스 연속성 관리</span><small>9</small></a><a href="#chapter-7"><span class="nav-number">07</span><span>준거성</span><small>5</small></a><a href="#chapter-8"><span class="nav-number">08</span><span>영역번호 안내</span><small>—</small></a><a href="#chapter-9"><span class="nav-number">09</span><span>가상화 보안</span><small>10</small></a><a href="#chapter-10"><span class="nav-number">10</span><span>접근통제</span><small>16</small></a><a href="#chapter-11"><span class="nav-number">11</span><span>네트워크 보안</span><small>10</small></a><a href="#chapter-12"><span class="nav-number">12</span><span>데이터 보호 및 암호화</span><small>14</small></a><a href="#chapter-13"><span class="nav-number">13</span><span>시스템 개발 및 도입 보안</span><small>20</small></a><a href="#chapter-14"><span class="nav-number">14</span><span>국가기관등의 보안요구사항</span><small>13</small></a></nav><div class="sidebar-foot"><p>같은 폴더의 파일은 위치를 한 번만 표시합니다. 정확한 파일명은 증적 자료를 펼쳐 확인하세요.</p><a href="https://drive.google.com/drive/folders/1--5Sq7XWFjhgWt-Z-bWRJVqfzSEPCfJh" target="_blank" rel="noopener noreferrer">증적 원본 폴더 ↗</a></div></aside>
@@ -85,6 +96,17 @@ chapters.forEach(ch=>{const option=document.createElement('option');option.value
 function syncPrintChapter(){if(chapters.some(ch=>'#'+ch.id===location.hash))printChapterSelect.value=location.hash.slice(1);}
 syncPrintChapter();window.addEventListener('hashchange',syncPrintChapter);
 toolbar.insertAdjacentHTML('afterbegin',`<div class="study-controls"><div class="study-views" role="group" aria-label="질문 보기"><button type="button" id="view-all" data-view="all" aria-pressed="true">전체 질문 <span>${cards.length}</span></button><button type="button" id="view-selected" data-view="selected" aria-pressed="false">체크한 질문 <span id="selected-count">0</span></button><button type="button" id="view-important" data-view="important" aria-pressed="false">중요질문 <span>${importantCount}</span></button></div><div class="study-topics" role="group" aria-label="중요질문 분류"><span class="topic-label">중요 분류</span><button type="button" data-topic="all" aria-pressed="true">전체 분류</button><button type="button" data-topic="approval" aria-pressed="false">승인자</button><button type="button" data-topic="responsibility" aria-pressed="false">책임자·담당자</button><button type="button" data-topic="period" aria-pressed="false">기간·주기·기한</button></div><p class="study-help">중요질문은 질문·답변의 승인, 역할·책임, 주기·기한·처리 시점을 기준으로 분류했습니다. 체크한 질문에도 분류와 검색을 함께 적용할 수 있습니다.</p><p id="save-state" class="save-note" role="status" aria-live="polite">체크는 학습 완료가 아닌 복습 선택이며, 이 브라우저에 저장됩니다. 다른 브라우저·기기와는 동기화되지 않습니다.</p></div>`);
+// 기존 도구와 이벤트를 재사용하며 모바일에서만 펼침 여부를 제어한다.
+const mobileToolsToggle=document.createElement('button');
+mobileToolsToggle.type='button';mobileToolsToggle.className='mobile-tools-toggle';
+mobileToolsToggle.textContent='학습 도구';mobileToolsToggle.setAttribute('aria-expanded','false');
+toolbar.prepend(mobileToolsToggle);
+toolbar.querySelectorAll('.study-controls,.search-row,.actions,.chapter-print-controls').forEach(el=>el.classList.add('mobile-extra'));
+mobileToolsToggle.addEventListener('click',()=>{
+ const expanded=toolbar.classList.toggle('tools-open');
+ mobileToolsToggle.setAttribute('aria-expanded',String(expanded));
+ mobileToolsToggle.textContent=expanded?'도구 접기':'학습 도구';
+});
 const saveState=document.getElementById('save-state');
 const storageKey='csap-interview-v04-picked-v1';
 // 원문이나 개인정보는 저장하지 않고 이 문서에 실제 존재하는 문항 ID만 저장한다.
